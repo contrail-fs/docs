@@ -1,0 +1,35 @@
+---
+title: "Aircraft missing from the hangar"
+description: "An installed aircraft doesn't show up in the aircraft selection."
+---
+
+## 1. Check the installation in Contrail
+
+Open the aircraft's product page in Contrail and check that it's **Installed** and **Linked** for the simulator you're using. See [Product does not load in the simulator](/contrail-app/troubleshooting/product-not-loading).
+
+## 2. Simulator-specific steps
+
+<Tabs>
+  <Tab title="MSFS 2024">
+    1. **Enable it in My Library:** Select **Marketplace → My Library** and search for the aircraft. Add-ons from your Community folder are listed under the **Community** filter. If the aircraft is disabled, enable it and restart the simulator.
+    2. **Check for conflicts:** Close the simulator, rename your `Community` folder (for example to `TestCommunity`), and create a new, empty `Community` folder. Move only the missing aircraft into it and start the simulator. If the aircraft appears now, another add-on conflicts with it. See [Conflicting add-ons](/simulators/conflicting-addons).
+    3. **Clear streamed packages:** If the problem remains, close the simulator and delete the contents of the `StreamedPackages` folder:
+       - Microsoft Store: `%LOCALAPPDATA%\Packages\Microsoft.Limitless_8wekyb3d8bbwe\LocalState\StreamedPackages`
+       - Steam: `%APPDATA%\Microsoft Flight Simulator 2024\StreamedPackages`
+
+    {/* TODO screenshot: My Library, Community filter with enable/disable */}
+
+    <Note>
+      Aircraft you bought in the MSFS 2020 Marketplace are disabled in MSFS 2024 by default. Enable them in **My Library** to make them visible.
+    </Note>
+  </Tab>
+  <Tab title="MSFS 2020">
+    1. **Restart online functionality:** Go to **Options → General → Data**, switch **Online Functionality** off and click **Apply & Save**. Then switch it on again and click **Apply & Save**.
+    2. **Force the registration:** Close the simulator and delete the `DCE` folder. MSFS recreates it on the next start.
+       - Microsoft Store: `%LOCALAPPDATA%\Packages\Microsoft.FlightSimulator_8wekyb3d8bbwe\LocalState\DCE`
+       - Steam: `%APPDATA%\Microsoft Flight Simulator\DCE`
+    3. **Check for conflicts:** Rename your `Community` folder to `TestCommunity`, create a new empty `Community` folder, and move only the missing aircraft into it. If it appears now, move your other add-ons back one by one to find the one that conflicts.
+  </Tab>
+</Tabs>
+
+More help: Microsoft's guide [How to troubleshoot an aircraft missing from the hangar](https://flightsimulator.zendesk.com/hc/en-us/articles/360019984319-How-to-troubleshoot-an-aircraft-missing-from-the-hangar) (MSFS 2020).

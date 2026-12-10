@@ -1,0 +1,37 @@
+---
+title: "Product does not load in the simulator"
+description: "Contrail says the product is installed, but MSFS still shows the default scenery or doesn't list the aircraft."
+---
+
+## 1. Check the installation in Contrail
+
+Open the product page. Under **Installation**, Contrail shows where the product is installed and whether it is **Linked** to your simulator.
+
+<Frame>
+  ![Installed product with location and link status](/images/contrail-app/product-installed.webp)
+</Frame>
+
+- **Installed, but not linked:** Click **Link**. Products in a library only appear in the simulator while they are linked.
+- **Not installed:** Click **Install** again.
+- **Installed for the wrong simulator:** Check the simulator selected at the top right. MSFS 2020 and MSFS 2024 have separate Community folders.
+
+## 2. Check the Content Manager in MSFS
+
+Start Microsoft Flight Simulator and open its list of installed content: **Profile → Content Manager** in MSFS 2020, **My Library** in MSFS 2024. Search for the ICAO code or the product name. The product should be listed as installed.
+
+If it's missing, unlink the product in Contrail, link it again, and restart the simulator.
+
+## 3. Do you have MSFS installed twice?
+
+MSFS can be installed from Steam and the Microsoft Store side by side, and each installation has its own Community folder. Contrail manages **one installation per simulator**. If both exist, it uses the Microsoft Store version.
+
+- **You only use one of them:** Uninstall the other one, then reinstall your products in Contrail.
+- **You use both:** Copy the product folder from one Community folder to the other by hand.
+
+## 4. Conflicting add-ons
+
+Another add-on can override the product, for example a different version of the same airport. Temporarily unlink or remove the other add-on and try again.
+
+## Still not loading?
+
+[Contact us](mailto:support@contrail.shop) with the product name, your simulator (MSFS 2020 or 2024, Steam or Microsoft Store) and a screenshot of the **Installation** section on the product page.

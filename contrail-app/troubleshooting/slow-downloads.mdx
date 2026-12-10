@@ -1,0 +1,40 @@
+---
+title: "Slow download speed"
+description: "What to do when downloads in Contrail are much slower than usual."
+---
+
+## 1. Brand-new release?
+
+When a developer publishes a new version, our CDN distributes it to servers around the world. If you're one of the first to download it in your region, the CDN still has to fetch the file from our origin server, which can be slower. Try again a little later.
+
+## 2. Switch to the fallback network
+
+Contrail can download from two networks. **Primary** is our global content delivery network (CDN), with servers close to you. **Fallback** skips the CDN and downloads directly from our origin server. Go to **Settings → General → Download Folders** and change **Network** from **Primary** to **Fallback**. Then restart the download.
+
+<Frame>
+  ![Network setting under Download Folders](/images/contrail-app/settings-download-folders.webp)
+</Frame>
+
+<Note>
+  Switch back to **Primary** once downloads are normal again. Fallback is meant for cases where the CDN is unusually slow for you. Depending on where you live, the origin server can be slower than the CDN.
+</Note>
+
+## 3. Use a different DNS server
+
+Some internet providers route traffic to our download network badly, which makes downloads slow. Using a different DNS server often fixes this.
+
+- **One click:** Install the free [Cloudflare One Client](https://one.one.one.one/) (also known as 1.1.1.1). Start it, select the mode **Traffic and DNS**, and click **Connect**. Then try the download again. You can switch it off at any time.
+- **Manual:** Change the DNS server of your network adapter to Cloudflare (`1.1.1.1`), Google (`8.8.8.8`) or Quad9 (`9.9.9.9`). Cloudflare has a [step-by-step guide for Windows](https://developers.cloudflare.com/1.1.1.1/setup/windows/).
+
+## 4. Still slow? Send us a report
+
+1. Open the [Bunny diagnostics report](https://tools.bunny.net/diagnostic-report), click **Run Diagnostics Report**, and copy the report URL when it's done.
+2. Run a traceroute to our CDN: press **Windows + R**, type `cmd` and press **Enter**. In the window that opens, type the following command and press **Enter**:
+
+   ```
+   tracert contrail.b-cdn.net
+   ```
+
+   Wait until it's finished, then take a screenshot of the result, or select the text and copy it.
+3. If possible, run the diagnostics report on another device in your network too. If only your simulator PC is slow, the network adapter may be the cause.
+4. [Send us](mailto:support@contrail.shop) the report URL and the traceroute result, and tell us which product you're downloading.

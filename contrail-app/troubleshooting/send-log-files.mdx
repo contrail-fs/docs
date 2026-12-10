@@ -1,0 +1,66 @@
+---
+title: "Send us your log files"
+description: "Send Contrail's log files from inside the app, or collect Windows logs after a crash."
+---
+
+Log files help us find out what went wrong. Contrail can send them for you.
+
+## Send logs from the app
+
+<Steps>
+  <Step title="Open Email Us">
+    Click the **?** icon at the top right, then **Email Us**.
+
+    <Frame>
+      ![Help page with Email Us](/images/contrail-app/help-email-us.webp)
+    </Frame>
+  </Step>
+  <Step title="Write your message">
+    Check your email address, enter a short subject and describe the problem. If our support asked you for the logs, a short note is enough.
+
+    <Frame>
+      ![Email Us window](/images/contrail-app/email-us-window.webp)
+    </Frame>
+  </Step>
+  <Step title="Click Submit">
+    Contrail's log files are attached automatically. They don't contain any personal information.
+  </Step>
+</Steps>
+
+<Note>
+  **Email Us** is for problems with the Contrail app. For problems with a specific add-on, contact its developer.
+</Note>
+
+## Contrail won't start or crashes right away?
+
+Then you can't use **Email Us**. Send the log files by hand instead:
+
+1. Press **Windows + R**, enter `%APPDATA%\ContrailApp\Logs` and press **Enter**.
+2. Attach the newest `log-….log` files to an email to [support@contrail.shop](mailto:support@contrail.shop).
+
+## Crash without an error message
+
+Sometimes Contrail closes without writing anything to its own logs, for example because of a driver or another program. If our support asks for them, these Windows logs help.
+
+<AccordionGroup>
+  <Accordion title="Windows Event Viewer">
+    Do this shortly after the crash, so it's still in the log.
+
+    1. Open the Start menu, type **Event Viewer** and open it.
+    2. In the left pane, open **Windows Logs → Application**.
+    3. Right-click **Application** and choose **Filter Current Log**.
+    4. Set **Logged** to **Last hour**, tick **Critical**, **Warning** and **Error**, and click **OK**.
+    5. Right-click **Application** again, choose **Save Filtered Log File As…** and save the file to your desktop.
+    6. Send the file to [support@contrail.shop](mailto:support@contrail.shop).
+  </Accordion>
+  <Accordion title="Process Monitor">
+    Close Contrail before you start.
+
+    1. Download [Process Monitor](https://learn.microsoft.com/en-us/sysinternals/downloads/procmon) from Microsoft, unpack it and start `Procmon64.exe`.
+    2. Press **Ctrl + L** to open the filter. Choose **Process Name**, enter `Contrail.exe`, click **Add** and then **OK**.
+    3. Start Contrail and wait for the crash.
+    4. Press **Ctrl + E** to stop capturing.
+    5. Choose **File → Save**, select **Events displayed using current filter**, and save the file to your desktop.
+    6. Send the file to [support@contrail.shop](mailto:support@contrail.shop). If it's too large, compress it into a ZIP file first.
+  </Accordion>
+</AccordionGroup>

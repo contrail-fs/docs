@@ -1,0 +1,30 @@
+---
+title: "Not enough disk space"
+description: "A download fails for lack of space on drive C, even though the target drive has enough."
+---
+
+Contrail first downloads and unpacks every product in a temporary folder on drive **C**, and only then moves it to its install location. This also applies when you install to a library on another drive.
+
+The temporary folder needs space for the download **and** the unpacked files. A product with a 1.6 GB download can need around 4 GB of temporary space.
+
+## Move the temporary folder to another drive
+
+<Steps>
+  <Step title="Open Settings → General">
+    Click the **gear icon** at the top right and scroll down to **Download Folders**.
+  </Step>
+  <Step title="Change the Temporary Download Folder">
+    Click **Edit** next to **Temporary Download Folder** and choose a folder on a drive with enough space, for example `D:\Contrail Temp`.
+
+    <Frame>
+      ![Temporary Download Folder in the settings](/images/contrail-app/settings-download-folders.webp)
+    </Frame>
+  </Step>
+  <Step title="Restart Contrail">
+    Close and reopen Contrail so the change takes effect, then start the download again.
+  </Step>
+</Steps>
+
+## Standalone installers
+
+Some products come with their own installer instead of an in-app installation. Contrail saves these to your Windows **Downloads** folder. To use another drive, change **Download Folder for Standalone Installers** in the same section.

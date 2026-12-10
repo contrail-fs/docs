@@ -1,0 +1,40 @@
+---
+title: "Simulator crashes to desktop"
+description: "Microsoft Flight Simulator closes without warning (CTD). Steps for MSFS 2020 and MSFS 2024."
+---
+
+Crashes to desktop (CTD) have many possible causes, from drivers and background programs to add-ons. Work through these steps one by one.
+
+## 1. Rule out add-ons
+
+Start the simulator without add-ons. Close it, rename your `Community` folder (for example to `TestCommunity`), and create a new, empty `Community` folder. If the simulator no longer crashes, move your add-ons back step by step to find the cause. For products installed with Contrail, you can use **Unlink All** instead, see [Conflicting add-ons](/simulators/conflicting-addons).
+
+## 2. Simulator-specific steps
+
+<Tabs>
+  <Tab title="MSFS 2024">
+    1. **Update** your graphics driver and install all Windows updates.
+    2. **Close background programs:** In Task Manager, open **Startup apps**, disable everything not made by Microsoft, and restart your PC. If the crashes stop, turn the programs back on one by one to find the cause.
+    3. **Delete the rolling cache:** Close the simulator and delete the file `ROLLINGCACHE.CCC`. It's recreated on the next start.
+       - Microsoft Store: `%LOCALAPPDATA%\Packages\Microsoft.Limitless_8wekyb3d8bbwe\LocalCache`
+       - Steam: `%APPDATA%\Microsoft Flight Simulator 2024`
+       - If you set a custom rolling cache location in the settings, delete it there instead.
+    4. **Clear streamed packages:** Close the simulator and delete the contents of `StreamedPackages`:
+       - Microsoft Store: `%LOCALAPPDATA%\Packages\Microsoft.Limitless_8wekyb3d8bbwe\LocalState\StreamedPackages`
+       - Steam: `%APPDATA%\Microsoft Flight Simulator 2024\StreamedPackages`
+
+    More help: [General troubleshooting with crashes](https://flightsimulator.zendesk.com/hc/en-us/articles/17002360780572-General-troubleshooting-with-crashes) (Microsoft).
+  </Tab>
+  <Tab title="MSFS 2020">
+    1. **Close overlays and background programs**, such as performance or audio tools, and unplug peripherals you don't need.
+    2. **Delete the rolling cache:** Go to **Options → General → Data**, select **Delete Rolling Cache File** and confirm. The manual cache can be deleted under **Manual Cache → View**.
+    3. **Lower the graphics settings:** Under **Options → General → Graphics**, set **Global Rendering Quality** to **Low-end** and click **Apply and Save**. If the crashes stop, raise the settings step by step. You can also try switching between **DirectX 11** and **DirectX 12** there.
+    4. **Increase the page file:** In Windows, open **Advanced system settings → Performance → Settings → Advanced → Virtual memory** and set a larger custom size.
+
+    More help: [Basic troubleshooting for crashes](https://flightsimulator.zendesk.com/hc/en-us/articles/4406280399250-Basic-Troubleshooting-How-to-troubleshoot-crashing-CTDs-issues) (Microsoft).
+  </Tab>
+</Tabs>
+
+## Does Contrail crash, not the simulator?
+
+See [Send us your log files](/contrail-app/troubleshooting/send-log-files).

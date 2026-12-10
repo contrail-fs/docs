@@ -282,15 +282,95 @@
                   "contrail-app/getting-started/connect-a-shop",
                   "contrail-app/getting-started/activate-serial-number",
                   "contrail-app/getting-started/navigating-contrail",
-                  "contrail-app/getting-started/purchasing-a-product"
+                  "contrail-app/getting-started/purchasing-a-product",
+                  "contrail-app/getting-started/currency"
+                ]
+              },
+              {
+                "group": "Installation",
+                "pages": [
+                  "contrail-app/installation/libraries",
+                  "contrail-app/installation/experimental-versions",
+                  "contrail-app/installation/simbitworld"
                 ]
               },
               {
                 "group": "Troubleshooting",
                 "pages": [
-                  "contrail-app/troubleshooting/product-missing",
-                  "contrail-app/troubleshooting/login-problems",
-                  "contrail-app/troubleshooting/serial-number-not-working"
+                  {
+                    "group": "Purchases & accounts",
+                    "pages": [
+                      "contrail-app/troubleshooting/product-missing",
+                      "contrail-app/troubleshooting/login-problems",
+                      "contrail-app/troubleshooting/serial-number-not-working"
+                    ]
+                  },
+                  {
+                    "group": "Downloads & installation",
+                    "pages": [
+                      "contrail-app/troubleshooting/download-not-available",
+                      "contrail-app/troubleshooting/product-not-loading",
+                      "contrail-app/troubleshooting/slow-downloads",
+                      "contrail-app/troubleshooting/not-enough-disk-space"
+                    ]
+                  },
+                  {
+                    "group": "App problems",
+                    "pages": [
+                      "contrail-app/troubleshooting/no-internet",
+                      "contrail-app/troubleshooting/app-installation-fails",
+                      "contrail-app/troubleshooting/send-log-files"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "product": "Contrail Shop",
+        "icon": "store",
+        "tabs": [
+          {
+            "tab": "Contrail Shop",
+            "groups": [
+              {
+                "group": "Your account",
+                "pages": [
+                  "contrail-shop/download-without-app",
+                  "contrail-shop/change-email",
+                  "contrail-shop/reset-password",
+                  "contrail-shop/loyalty-points"
+                ]
+              },
+              {
+                "group": "Orders",
+                "pages": [
+                  "contrail-shop/cancel-order",
+                  "contrail-shop/payment-pending"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "product": "Simulators",
+        "icon": "plane",
+        "tabs": [
+          {
+            "tab": "Simulators",
+            "groups": [
+              {
+                "group": "Microsoft Flight Simulator",
+                "pages": [
+                  "simulators/migrating-to-msfs-2024",
+                  "simulators/without-simulator",
+                  "simulators/remove-default-airport",
+                  "simulators/conflicting-addons",
+                  "simulators/aircraft-missing",
+                  "simulators/crash-to-desktop"
                 ]
               }
             ]
@@ -323,12 +403,12 @@
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-    "perplexity"
-  ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity"
+    ]
   },
   "footer": {
     "socials": {

@@ -1,0 +1,51 @@
+---
+title: "Conflicting add-ons"
+description: "Bumps in the terrain, double taxiway lines or duplicate buildings: find the add-on that causes it."
+---
+
+When several add-ons cover the same area, they can get in each other's way. Typical signs are uneven terrain at an airport, double taxiway lines or duplicate buildings.
+
+## 1. Check for a default airport
+
+If the problem is at an airport you bought, first make sure the default version isn't shown on top of it. See [Default airport overlaps your add-on airport](/simulators/remove-default-airport).
+
+## 2. Find the conflicting add-on with Contrail
+
+Contrail can take products out of the simulator without uninstalling them.
+
+<Steps>
+  <Step title="Unlink everything except the affected product">
+    In Contrail, click the **gear icon → Libraries**, then **Manage** next to a library. Use **Unlink All**, then **Link** only the product that shows the problem. Repeat for each library.
+  </Step>
+  <Step title="Test in the simulator">
+    Start the simulator and check the spot. If the problem is gone, another add-on causes it.
+  </Step>
+  <Step title="Link products again one by one">
+    Link the other products step by step, restarting the simulator each time, until the problem comes back. The last product you linked is the one that conflicts.
+  </Step>
+  <Step title="Link everything again">
+    When you're done, click **Re-Link All** in each library.
+  </Step>
+</Steps>
+
+See [Libraries and install locations](/contrail-app/installation/libraries) for more on linking.
+
+<Note>
+  Add-ons you installed without Contrail aren't managed by it. To rule them out, close the simulator and temporarily move them out of your Community folder.
+</Note>
+
+## 3. Simulator-specific steps
+
+<Tabs>
+  <Tab title="MSFS 2024">
+    - **Package order:** MSFS 2024 decides which add-on wins based on its package type. You can adjust this with the **Package Reorder Tool**. Move the affected add-on so it loads last, then test again.
+      {/* TODO verify path: Settings → General → Advanced Options → Package Reorder Tool. Add screenshot. */}
+    - **Streamed add-ons:** In **Marketplace → My Library**, filter by **Creators**, select all creators except Asobo and Microsoft, and disable packages shown as **Streamed**. Restart the simulator and test.
+  </Tab>
+  <Tab title="MSFS 2020">
+    - **Clear the scenery indexes:** Close the simulator and delete all files in the `SceneryIndexes` folder. MSFS rebuilds them on the next start.
+      - Microsoft Store: `%LOCALAPPDATA%\Packages\Microsoft.FlightSimulator_8wekyb3d8bbwe\LocalCache\SceneryIndexes`
+      - Steam: `%APPDATA%\Microsoft Flight Simulator\SceneryIndexes`
+    - **Package order:** Turn on the **Package Reorder Tool** in the experimental options and move the affected add-on to the end of the list, so it has the highest priority.
+  </Tab>
+</Tabs>

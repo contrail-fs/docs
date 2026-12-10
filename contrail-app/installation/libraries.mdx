@@ -1,0 +1,96 @@
+---
+title: "Libraries and install locations"
+description: "Install products outside the Community folder, across several drives, and manage them with libraries and discovery paths."
+---
+
+When you install a product, Contrail asks where to put it. You can install straight into your simulator's Community folder, or into a **library**, a folder Contrail manages for you, for example on another drive.
+
+<Frame>
+  ![Choosing where to install a product](/images/contrail-app/install-select-library.webp)
+</Frame>
+
+## How libraries work
+
+A library is a folder that Contrail fills with your products. It creates a subfolder per simulator, for example:
+
+```
+D:\Contrail Library\msfs   (MSFS 2020)
+D:\Contrail Library\fs24   (MSFS 2024)
+```
+
+Contrail then **links** each product into your simulator's Community folder. The simulator sees the product as if it were installed there, but the files stay on the drive you chose.
+
+<Tip>
+  Not sure where to install? Keep the preselected library. You can move products to another library later at any time.
+</Tip>
+
+## Create a library
+
+<Steps>
+  <Step title="Open Settings → Libraries">
+    Click the **gear icon** at the top right, then the **Libraries** tab.
+
+    <Frame>
+      ![Settings, Libraries tab](/images/contrail-app/settings-libraries.webp)
+    </Frame>
+  </Step>
+  <Step title="Click New Library">
+    Choose an empty folder, for example `D:\Contrail Library`. The new library is then offered whenever you install a product.
+  </Step>
+</Steps>
+
+You can also create a library right in the install window with **New Library**.
+
+<Note>
+  MSFS 2024 has two Community folders, **Community** and **Community (Native)**. Both appear in the install window and under **Settings → Libraries**.
+</Note>
+
+## Manage a library
+
+Click **Manage** next to a library to see all products in it. For each product, you can:
+
+- **Link** or **Unlink** it, which makes it appear in or disappear from your simulator without uninstalling it.
+- **Move** it to another library.
+- **Uninstall** it.
+
+The buttons at the top do the same for all products in the library at once.
+
+<Frame>
+  ![Managing a library](/images/contrail-app/library-manage.webp)
+</Frame>
+
+<Tip>
+  **Unlink** is handy for troubleshooting: take a product out of the simulator without deleting and downloading it again.
+</Tip>
+
+## Where is a product installed?
+
+The product page shows the install location under **Installation**, and whether the product is **Linked** to your simulator. **Browse** opens the folder, and **Move** moves the product to another library.
+
+<Frame>
+  ![Installed product with location and link status](/images/contrail-app/product-installed.webp)
+</Frame>
+
+## Discovery paths
+
+If you prefer your own folder structure, choose **Select Custom Location** in the install window. For example, you could sort products by type or region:
+
+```
+D:\MSFS - European Airports
+D:\MSFS - North American Airports
+D:\MSFS - Aircraft
+```
+
+So that Contrail finds products in these folders again after a restart, add each folder as a **Discovery Path** under **Settings → Libraries → New Path**. Contrail scans discovery paths at startup. Only direct subfolders are checked, not nested ones.
+
+| | Managed library | Discovery path |
+|---|---|---|
+| Offered in the install window | Yes | No, use **Select Custom Location** |
+| Folder structure | Contrail creates subfolders per simulator | Your own |
+| Move, link and unlink all at once | Yes | No |
+
+## Best practices
+
+- Keep MSFS 2020 and MSFS 2024 products apart. Libraries do this for you with their simulator subfolders.
+- Let Contrail handle the linking. Don't copy products into the Community folder by hand.
+- Use **Move** instead of moving folders in Windows Explorer, so Contrail keeps track of them.
