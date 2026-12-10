@@ -49,7 +49,6 @@
               {
                 "group": "Getting started",
                 "pages": [
-                  "index",
                   "quickstart",
                   "development"
                 ]
@@ -102,6 +101,13 @@
           }
         ],
         "hidden": true
+      },
+      {
+        "product": "Home",
+        "icon": "house",
+        "pages": [
+          "index"
+        ]
       },
       {
         "product": "Aircraft",
@@ -259,13 +265,44 @@
             ]
           }
         ]
+      },
+      {
+        "product": "Contrail App",
+        "icon": "desktop",
+        "tabs": [
+          {
+            "tab": "Contrail App",
+            "groups": [
+              {
+                "group": "Getting Started",
+                "pages": [
+                  "contrail-app/getting-started/welcome",
+                  "contrail-app/getting-started/install-contrail",
+                  "contrail-app/getting-started/bought-a-product",
+                  "contrail-app/getting-started/connect-a-shop",
+                  "contrail-app/getting-started/activate-serial-number",
+                  "contrail-app/getting-started/navigating-contrail",
+                  "contrail-app/getting-started/purchasing-a-product"
+                ]
+              },
+              {
+                "group": "Troubleshooting",
+                "pages": [
+                  "contrail-app/troubleshooting/product-missing",
+                  "contrail-app/troubleshooting/login-problems",
+                  "contrail-app/troubleshooting/serial-number-not-working"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
   "logo": {
     "light": "/images/contrail-logo-light.svg",
     "dark": "/images/contrail-logo-dark.svg",
-    "href": "https://docs.contrail.shop/aircraft/falcon-50/introduction/welcome"
+    "href": "https://docs.contrail.shop"
   },
   "navbar": {
     "links": [
