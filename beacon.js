@@ -8,18 +8,35 @@ window.addEventListener('mintlify:navigate', function () {
   window.Beacon('event', { type: 'page-viewed', url: document.location.href, title: document.title });
 });
 
-// The "Support" link in the menu opens the Beacon. If the Beacon didn't load
-// (e.g. blocked by an ad blocker), the link still opens an email.
-document.addEventListener('click', function (event) {
-  var link = event.target.closest && event.target.closest('a[href^="mailto:support@contrail.shop"]');
-  if (!link || link.textContent.trim() !== 'Support') return;
-  if (!document.querySelector('#beacon-container iframe')) return;
+// Links to "#contact" ("Support" in the menu, "Contact us" in the articles) open the Beacon.
+// If it didn't load (e.g. blocked by an ad blocker), they open an email instead.
+// Don't write the email address into the pages: Cloudflare replaces it with "[email protected]",
+// which also breaks the links. That's why it is put together here.
+function contactSupport() {
+  if (document.querySelector('#beacon-container iframe')) {
+    window.Beacon('open');
+  } else {
+    window.location.href = 'mailto:' + ['support', 'contrail.shop'].join('@');
+  }
+}
+
+function onContactLink(event) {
+  if (event.type === 'keydown' && event.key !== 'Enter') return;
+  if (!event.target.closest) return;
+  var selector = 'a[href$="#contact"]';
+  var link = event.target.closest(selector);
+  // Cards are clickable as a whole, also outside of the link they contain.
+  var card = event.target.closest('[role="link"]');
+  if (!link && !(card && card.querySelector(selector))) return;
   event.preventDefault();
   event.stopPropagation();
   // On small screens the link is inside a menu: close it, so it doesn't hold the focus.
-  var menu = link.closest('[role="dialog"]');
+  var menu = event.target.closest('[role="dialog"]');
   if (menu) {
     menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
   }
-  window.Beacon('open');
-}, true);
+  contactSupport();
+}
+
+window.addEventListener('click', onContactLink, true);
+window.addEventListener('keydown', onContactLink, true);
