@@ -7,3 +7,19 @@ window.Beacon('init', '3e90cb38-ed54-420e-8209-4d9969ed0a42');
 window.addEventListener('mintlify:navigate', function () {
   window.Beacon('event', { type: 'page-viewed', url: document.location.href, title: document.title });
 });
+
+// The "Support" link in the menu opens the Beacon. If the Beacon didn't load
+// (e.g. blocked by an ad blocker), the link still opens an email.
+document.addEventListener('click', function (event) {
+  var link = event.target.closest && event.target.closest('a[href^="mailto:support@contrail.shop"]');
+  if (!link || link.textContent.trim() !== 'Support') return;
+  if (!document.querySelector('#beacon-container iframe')) return;
+  event.preventDefault();
+  event.stopPropagation();
+  // On small screens the link is inside a menu: close it, so it doesn't hold the focus.
+  var menu = link.closest('[role="dialog"]');
+  if (menu) {
+    menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
+  }
+  window.Beacon('open');
+}, true);
