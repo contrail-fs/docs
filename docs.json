@@ -20,6 +20,222 @@
     {
       "source": "/aircraft/falcon-50/aircraft/cockpit-layout/clickspots",
       "destination": "/aircraft/falcon-50/aircraft/clickspots"
+    },
+    {
+      "source": "/article/129-1-welcome-to-contrail",
+      "destination": "/contrail-app/getting-started/welcome"
+    },
+    {
+      "source": "/article/130-2-how-to-install-contrail",
+      "destination": "/contrail-app/getting-started/install-contrail"
+    },
+    {
+      "source": "/article/131-3-connect-a-webshop-account",
+      "destination": "/contrail-app/getting-started/connect-a-shop"
+    },
+    {
+      "source": "/article/135-how-to-connect-a-webshop-account",
+      "destination": "/contrail-app/getting-started/connect-a-shop"
+    },
+    {
+      "source": "/article/132-activate-a-serial-number",
+      "destination": "/contrail-app/getting-started/activate-serial-number"
+    },
+    {
+      "source": "/article/136-serial-number-and-account-association",
+      "destination": "/contrail-app/getting-started/activate-serial-number"
+    },
+    {
+      "source": "/article/133-4-navigating-through-contrail",
+      "destination": "/contrail-app/getting-started/navigating-contrail"
+    },
+    {
+      "source": "/article/134-how-to-purchase-or-activate-a-product",
+      "destination": "/contrail-app/getting-started/purchasing-a-product"
+    },
+    {
+      "source": "/article/137-how-currency-conversion-works",
+      "destination": "/contrail-app/getting-started/currency"
+    },
+    {
+      "source": "/article/144-installing-contrail-on-linux",
+      "destination": "/contrail-app/getting-started/install-contrail"
+    },
+    {
+      "source": "/article/155-installing-to-managed-libraries-and-custom-locations",
+      "destination": "/contrail-app/installation/libraries"
+    },
+    {
+      "source": "/article/158-installing-experimental-versions",
+      "destination": "/contrail-app/installation/experimental-versions"
+    },
+    {
+      "source": "/article/152-how-to-activate-simbitworld-products",
+      "destination": "/contrail-app/installation/simbitworld"
+    },
+    {
+      "source": "/article/101-why-is-my-serial-number-not-working",
+      "destination": "/contrail-app/troubleshooting/serial-number-not-working"
+    },
+    {
+      "source": "/article/102-problems-with-log-in",
+      "destination": "/contrail-app/troubleshooting/login-problems"
+    },
+    {
+      "source": "/article/113-i-have-been-charged-but-my-product-is-missing",
+      "destination": "/contrail-app/troubleshooting/product-missing"
+    },
+    {
+      "source": "/article/114-order-does-not-finish-processing",
+      "destination": "/contrail-app/troubleshooting/product-missing"
+    },
+    {
+      "source": "/article/111-product-does-not-load-in-msfs",
+      "destination": "/contrail-app/troubleshooting/product-not-loading"
+    },
+    {
+      "source": "/article/120-product-download-is-not-available",
+      "destination": "/contrail-app/troubleshooting/download-not-available"
+    },
+    {
+      "source": "/article/121-slow-download-speed",
+      "destination": "/contrail-app/troubleshooting/slow-downloads"
+    },
+    {
+      "source": "/article/156-using-cloudflare-to-improve-download-speeds",
+      "destination": "/contrail-app/troubleshooting/slow-downloads"
+    },
+    {
+      "source": "/article/157-not-enough-disk-space",
+      "destination": "/contrail-app/troubleshooting/not-enough-disk-space"
+    },
+    {
+      "source": "/article/123-contrail-app-can-not-access-the-internet",
+      "destination": "/contrail-app/troubleshooting/no-internet"
+    },
+    {
+      "source": "/article/149-contrail-app-installation-fails",
+      "destination": "/contrail-app/troubleshooting/app-installation-fails"
+    },
+    {
+      "source": "/article/140-submit-log-files",
+      "destination": "/contrail-app/troubleshooting/send-log-files"
+    },
+    {
+      "source": "/article/150-submit-log-files-windows-event-viewer",
+      "destination": "/contrail-app/troubleshooting/send-log-files"
+    },
+    {
+      "source": "/article/151-submit-log-files-process-monitor",
+      "destination": "/contrail-app/troubleshooting/send-log-files"
+    },
+    {
+      "source": "/article/154-how-to-redeem-loyalty-points",
+      "destination": "/contrail-shop/loyalty-points"
+    },
+    {
+      "source": "/article/119-i-want-to-cancel-my-order",
+      "destination": "/contrail-shop/cancel-order"
+    },
+    {
+      "source": "/article/99-how-do-i-download-my-product",
+      "destination": "/contrail-shop/download-without-app"
+    },
+    {
+      "source": "/article/90-change-my-e-mail-address",
+      "destination": "/contrail-shop/change-email"
+    },
+    {
+      "source": "/article/97-how-can-i-change-my-password",
+      "destination": "/contrail-shop/reset-password"
+    },
+    {
+      "source": "/article/115-payment-is-pending",
+      "destination": "/contrail-shop/payment-pending"
+    },
+    {
+      "source": "/article/142-faking-installation-of-the-simulator",
+      "destination": "/simulators/without-simulator"
+    },
+    {
+      "source": "/article/143-removing-a-default-airport",
+      "destination": "/simulators/remove-default-airport"
+    },
+    {
+      "source": "/article/146-how-to-troubleshoot-conflicting-add-ons",
+      "destination": "/simulators/conflicting-addons"
+    },
+    {
+      "source": "/article/153-migrating-to-msfs-2024",
+      "destination": "/simulators/migrating-to-msfs-2024"
+    },
+    {
+      "source": "/article/145-how-to-troubleshoot-an-aircraft-missing-from-the-hangar",
+      "destination": "/simulators/aircraft-missing"
+    },
+    {
+      "source": "/article/147-how-to-troubleshoot-ctd-crash-to-desktop-issues",
+      "destination": "/simulators/crash-to-desktop"
+    },
+    {
+      "source": "/collection/81-contrail-app",
+      "destination": "/contrail-app/getting-started/welcome"
+    },
+    {
+      "source": "/category/116-getting-started",
+      "destination": "/contrail-app/getting-started/welcome"
+    },
+    {
+      "source": "/category/122-contrail-app",
+      "destination": "/contrail-app/getting-started/welcome"
+    },
+    {
+      "source": "/category/110-installation",
+      "destination": "/contrail-app/installation/libraries"
+    },
+    {
+      "source": "/category/85-order-process",
+      "destination": "/contrail-app/getting-started/purchasing-a-product"
+    },
+    {
+      "source": "/category/103-accounts",
+      "destination": "/contrail-app/getting-started/connect-a-shop"
+    },
+    {
+      "source": "/category/84-product-activation",
+      "destination": "/contrail-app/getting-started/activate-serial-number"
+    },
+    {
+      "source": "/collection/86-contrail-shop",
+      "destination": "/contrail-shop/download-without-app"
+    },
+    {
+      "source": "/category/89-account",
+      "destination": "/contrail-shop/download-without-app"
+    },
+    {
+      "source": "/category/98-after-purchase",
+      "destination": "/contrail-shop/cancel-order"
+    },
+    {
+      "source": "/collection/125-simulators",
+      "destination": "/simulators/migrating-to-msfs-2024"
+    },
+    {
+      "source": "/category/141-microsoft-flight-simulator-2020",
+      "destination": "/simulators/migrating-to-msfs-2024"
+    },
+    {
+      "source": "/article/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/"
+    },
+    {
+      "source": "/collection/:slug*",
+      "destination": "/"
     }
   ],
   "navigation": {
@@ -397,8 +613,8 @@
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
+      "label": "Get the App",
+      "href": "https://getcontrail.com"
     }
   },
   "contextual": {
