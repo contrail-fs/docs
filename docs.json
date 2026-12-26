@@ -421,6 +421,7 @@
                       "aircraft/falcon-50/avionics/gnsxls/vnav",
                       "aircraft/falcon-50/avionics/gnsxls/rnav-approach",
                       "aircraft/falcon-50/avionics/gnsxls/missed-approach",
+                      "aircraft/falcon-50/avionics/gnsxls/radio-tuning",
                       "aircraft/falcon-50/avionics/gnsxls/moving-map"
                     ]
                   }

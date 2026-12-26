@@ -1,0 +1,43 @@
+---
+title: "Radio Tuning"
+description: "Tuning the COM, NAV, and ADF radios and the transponder with the TUNE key on the GNS-XLS."
+---
+
+The tuning section is accessed with the `TUNE` key. It has three pages. Use the `PRV` and `NXT` keys to switch between them.
+
+| Page | Radios |
+|------|--------|
+| **TUNE 1/3** | COMM 1 and COMM 2, active and preset frequencies |
+| **TUNE 2/3** | NAV 1 and NAV 2, with station identifier, range, and bearing |
+| **TUNE 3/3** | Transponder code, ADF 1 and ADF 2 |
+
+The decimal point is inserted automatically after the third digit. An invalid entry is discarded and the previous value is displayed again.
+
+## COM radios
+
+1. Press the line select key next to the **PRESET** frequency of COMM 1 or COMM 2.
+2. Enter the frequency.
+3. Press the `ENTER` key. A **TRANSFER?** prompt appears.
+4. Press the `ENTER` key again to make the frequency active, or press the `BACK` key to store it as the preset only.
+
+## NAV radios
+
+1. Press the line select key next to the **FREQ** field of NAV 1 or NAV 2.
+2. Enter the frequency.
+3. Press the `ENTER` key. The frequency becomes active immediately.
+
+<Note>
+When you load an ILS, LOC, or VOR approach, the frequency is tuned automatically into NAV 1 standby and NAV 2 active. Swap NAV 1 to active when ready. You can turn this off with the **Auto-tune NAV1** option in the [EFB](/aircraft/falcon-50/aircraft/efb-app#options).
+</Note>
+
+## Transponder
+
+1. Press the line select key next to **XPDR 1**.
+2. Enter the four-digit code. Press the `BACK` key to erase the last digit.
+3. Press the `ENTER` key.
+
+## ADF radios
+
+1. Press the line select key next to **ADF 1** or **ADF 2**.
+2. Enter the frequency in kHz. Frequencies can be entered in steps of 0.5 kHz, e.g. `3675` for 367.5 kHz.
+3. Press the `ENTER` key. The frequency becomes active immediately.

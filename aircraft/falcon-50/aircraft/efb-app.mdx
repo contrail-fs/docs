@@ -145,39 +145,77 @@ The **Charts** page embeds the separate **Navigraph Charts** EFB app when it is 
   ![Options page showing cockpit settings](/images/fs24-efb-options.jpg)
 </Frame>
 
-This section contains **aircraft-wide** and **per livery** settings that will automatically be saved within your MSFS installation.
+This section contains **aircraft-wide** and **per livery** settings that will automatically be saved within your MSFS installation. The options are grouped into categories. The Lite EFB in MSFS 2020 uses a different layout and does not include every option.
 
-### Cockpit options
+### Displays
 
 | Option | Short description |
 | --- | --- |
-| **EADI Flight Director** | V-Bar / X-Bar presentation |
-| **AP Control Labels** | Extra AP labelling (fake clickspots) |
-| **Allow Autopilot Override** | Manual yoke/stick AP override |
-| **Baro Sync** | None / Captain & FO / Sync all |
-| **Engine N1/ITT Display Refresh rate** | Realistic vs instant display |
-| **Enable IRS fast align** | IRS fast alignment |
-| **Co-pilot Seat** | Move camera to the right seat |
-| **Cockpit Door** | Cockpit door visibility in 3D model |
-| **G-Loaded Head Movement** | Camera movement under G Load |
-| **Spawn with covers** | Start with engine covers applied |
-| **Show user hints** | Extra tips & hints |
+| **EFB brightness** | Brightness of the tablet screen in the cockpit |
+| **EADI flight director** | V-Bar / X-Bar presentation |
+| **AP control labels** | Labels on the autopilot clickspots around the EADI and EHSI |
+| **Engine N1/ITT refresh** | Realistic vs instant display |
+
+### Avionics
+
+| Option | Short description |
+| --- | --- |
+| **Baro unit** | inHg / hPa |
+| **Baro sync** | Off / Captain & FO / All, including the standby altimeter |
+| **QNH on spawn** | Current local pressure, or a random but believable offset from it |
+| **Auto-tune NAV1** | Tunes the LOC/VOR frequency into NAV 1 standby and NAV 2 active when an approach is loaded |
+| **IRS fast align** | Skip the realistic IRS alignment time |
+| **FMS weight unit** | Imperial / Metric units on the GNS-XLS |
+
+### Flight controls
+
+| Option | Short description |
+| --- | --- |
+| **Allow autopilot override** | Yoke input takes that axis from the autopilot. Leave it off if your hardware sends idle noise |
+| **Nosewheel steering axis** | Steer with a separate tiller axis instead of the rudder pedals |
+| **Knob acceleration** | Off / Slow / Normal / Fast. Speeds up the speed, heading, and vertical speed bugs when a knob is held or turned quickly |
+
+### Cabin & camera
+
+| Option | Short description |
+| --- | --- |
+| **Co-pilot seat** | Move camera to the right seat |
+| **Cockpit door** | Cockpit door visibility in 3D model |
+| **G-loaded head movement** | Camera movement under G load |
+| **Auto window blinds** (per livery) | Automatic window blind animations depending on sun angle and altitude |
+
+### Sounds
+
+| Option | Short description |
+| --- | --- |
+| **Co-pilot callouts** | V1, rotate, and other callouts |
+| **Noise cancellation** | Quieter, headset-like cockpit sound. The MIC button on the yoke toggles it too |
+| **Trim clacker** | Clacking sound while the stabilizer trim moves |
+
+### Flight & sim
+
+| Option | Short description |
+| --- | --- |
+| **Pause at TOD** | Pause once, 5 minutes before top of descent. Requires an active VNAV |
+| **Spawn with covers** | Start with engine and pitot covers applied when spawning on the apron |
+| **Save fuel across sessions** (per livery) | The next apron spawn starts with the last fuel quantity |
 | **Replay mode** | Enable custom replay features |
-| **SimBrief Username** | For weight & balance import |
-| **Pause at TOD** | Pause at top of descent |
-| **Reset Option Settings** | Reset options to defaults |
+| **Show user hints** | Extra tips & hints, including the reason for an autothrottle disconnect |
 
-### Livery options
+### Accounts & network
 
 | Option | Short description |
 | --- | --- |
-| **Save fuel across sessions** | Remember fuel quantity between sessions |
-| **Auto Window Blinds** | Automatic window blind animations depending on sun angle |
+| **SimBrief username** | Username or numeric Pilot ID, for weight & balance import |
+| **ACARS network** | Provider for ACARS and CPDLC: Off / Hoppie / SayIntentions / BeyondATC |
+| **Logon code** | Your personal logon code for the selected network |
+
+Use **Reset to defaults** to reset the options.
 
 ## Replay
 
 <Note>
-  Only applicable in Microsoft Flight Simulator 2024. Enable **Replay mode** under _Options → Cockpit options_ first — the **Replay icon** in the EFB header appears only when this option is on.
+  Only applicable in Microsoft Flight Simulator 2024. Enable **Replay mode** under _Options → Flight & sim_ first — the **Replay icon** in the EFB header appears only when this option is on.
 </Note>
 
 <Frame>

@@ -6,7 +6,7 @@ The VNAV functionality provided by the GNS-XLS is rather basic compared to moder
 
 ## Setting up VNAV
 
-The default state of the VNAV mode is `INACTIVE`. To get started, first cursor select `INACTIVE` with the L1 key, then press the `BACK` key. Assuming that you are on the ground when setting up, the field text will now change to `CLIMB` showing that the mode is now active.
+The VNAV mode is active by default. When you are on the ground, the VNAV page shows `CLIMB`. The GNS-XLS remembers your last setting, so if the page shows `INACTIVE`, cursor select it with the L1 key, then press the `BACK` key. The field text will change to `CLIMB` showing that the mode is now active.
 
 <Frame>
   ![vnav_inactive_select](/images/vnav_inactive_select.jpg)
@@ -16,7 +16,16 @@ The default state of the VNAV mode is `INACTIVE`. To get started, first cursor s
 If you would like to turn off the VNAV mode, you can reselect `CLIMB` with the L1 key and then press the `BACK` key. The VNAV mode will return to `INACTIVE`.
 </Note>
 
-Next, the VNAV data must be checked and adjusted where necessary. On the main VNAV page, press the L5 key two times to cursor select `DATA` and press the `ENTER` key. A VNAV DATA page will open displaying Cruise Altitude, Transition Level, and Default Flight Path Angle. To adjust cruise altitude, press the R1 key twice to cursor select. To adjust transition level, press the R2 key once to cursor select. Altitudes must be written in ft, for example FL380 shall be written as 38000. Once written, press the `ENTER` key to store the revised value. You can also adjust the flight path angle if required for steeper descents. To return to the main VNAV page, press the `VNAV` key.
+Next, the VNAV data must be checked and adjusted where necessary. On the main VNAV page, press the L5 key two times to cursor select `DATA` and press the `ENTER` key. A VNAV DATA page will open displaying Cruise Altitude, Transition Level, and Default Flight Path Angle. The page opens with the cursor on the cruise altitude. To adjust transition level, press the R2 key once to cursor select. Press the `ENTER` key after each entry to store the revised value. You can also adjust the flight path angle if required for steeper descents. To return to the main VNAV page, press the `VNAV` key.
+
+Altitudes can be entered in ft or in the short form:
+
+| Entry | Altitude |
+|-------|----------|
+| `38000` | 38,000 ft |
+| `380` | 38,000 ft (two or three digits are hundreds of feet) |
+| `80` | 8,000 ft |
+| `052` | 52 ft (a leading zero enters feet below 1,000) |
 
 <Frame>
   ![vnav_data](/images/vnav_data.jpg)
@@ -30,8 +39,8 @@ Altitude restrictions can be added, removed, or modified within the VNAV pages. 
   ![vnav_edit](/images/vnav_edit.jpg)
 </Frame>
 
-To modify the altitude restriction, press the R2 key once to cursor select the field. Then:
-* To add or change a restriction, enter an altitude in ft. As with more common FMS systems,
+The page opens with the cursor on the altitude restriction. Then:
+* To add or change a restriction, enter an altitude in ft or in the short form, e.g. `30A` for at or above 3,000 ft. As with more common FMS systems,
 	* No suffix, e.g. 2500, means to cross that waypoint “at 2500ft”
 	* An “A” suffix, e.g. 2500A, means to cross that waypoint “at or above 2500ft”
 	* A “B” suffix, e.g. 2500B, means to cross that waypoint “at or below 2500ft”
@@ -74,19 +83,19 @@ When at cruise, the GNS-XLS, the VNAV page will state that it is in Cruise with 
   ![vnav_cruise](/images/vnav_cruise.jpg)
 </Frame>
 
-When reaching the TOD, and when cleared to do so by ATC, arm the VNAV descent mode by pressing the VNAV button on the Collins autopilot. On the EADI, you will see that VNAV is armed by the `VNV` text displayed in white.
+Before reaching the TOD, and when cleared to do so by ATC, set the cleared altitude with the altitude preselector and arm the VNAV descent mode by pressing the VNAV button on the Collins autopilot. On the EADI, you will see that VNAV is armed by the `VNV` text displayed in white.
 
 <Frame>
   ![vnav_armed](/images/vnav_armed.jpg)
 </Frame>
 
-<Warning>
-Do not use the altitude preselector to set an altitude. This will engage `PSA` mode which takes precedence and stops VNAV from engaging. In other words, the autopilot is expecting to capture the preselected altitude before it engages VNAV mode. If you are only cleared to descend to a specific altitude, first let the VNAV mode engage (`VNV` text turns green on the EADI) and then use the altitude selector to dial to the required altitude.
-</Warning>
+<Note>
+You can set a lower altitude with the altitude preselector before the TOD. The aircraft holds the cruise altitude until VNAV captures the path, then descends and levels off at the preselected altitude. If VNAV should continue to the next restriction, set a lower altitude before the aircraft reaches the preselected one.
+</Note>
 
 ## At TOD
 
-At TOD, the FA50 will automatically start the descent when armed. As there is no autothrottle for the descent, the aircraft’s engines will continue at the same power as you had set for cruise. To avoid overspeed, there are two approaches that you could take.
+At TOD, the FA50 will automatically start the descent when armed. With the [autothrottle](/aircraft/falcon-50/avionics/autopilot#autothrottle) engaged, the throttles hold the selected speed during the descent. Set the airspeed bug to the speed you want to fly. If the speed increases with the throttles at idle, use the airbrakes.
 
 <Frame>
   ![vnav_tod](/images/vnav_tod.jpg)
@@ -98,11 +107,15 @@ When VNAV descent mode is active, the `VNV` text on the EADI changes to green.
   ![vnav_active](/images/vnav_active.jpg)
 </Frame>
 
-### Reduce power before TOD
+### Descending without autothrottle
+
+Without the autothrottle, the engines continue at the power that you had set for cruise. To avoid overspeed, there are two approaches that you could take.
+
+#### Reduce power before TOD
 
 When less than 5NM range to TOD, begin to reduce power to descent power N1. The IAS will begin to reduce more speed range to ensure you don’t overspeed the aircraft. Make sure you adjust the throttles accordingly to not overspeed. 
 
-### Start descent in V/S mode
+#### Start descent in V/S mode
 
 For a more gradual change in descent path, you should engage the V/S mode around 5-10NM range to the TOD and start a descent at a shallow rate, for example -1000fpm. The FA50 will descend at this rate until it meets the VNAV path. With `VNV` armed, `VNV` mode will engage at the path intersection and start a steeper descent. Make sure you adjust the throttles accordingly to not overspeed.
 
@@ -114,7 +127,7 @@ Now that you are descending in VNAV descent mode, the VNAV page will have update
   ![vnav_descent](/images/vnav_descent.jpg)
 </Frame>
 
-The bottom section of the page tells you what the required descent rate and actual descent rate are. To be on the VNAV path, these values should be similar +/- 100ft. Finally, the bottom row describes your current position in relation to the calculated VNAV path with `VERT DEV LOW` and `VERT DEV HIGH` when you are below or above the path. The autopilot will automatically adjust the descent rate to remove any vertical deviation.
+The bottom section of the page tells you what the required descent rate and actual descent rate are. To be on the VNAV path, these values should be similar +/- 100 fpm. Finally, the bottom row describes your current position in relation to the calculated VNAV path with `VERT DEV LOW` and `VERT DEV HIGH` when you are below or above the path. The vertical deviation pointer on the EADI and EHSI is also shown during `PATH DESCENT`. The autopilot will automatically adjust the descent rate to remove any vertical deviation.
 
 <Warning>
 Without any further intervention of the VNAV or other descent modes, the aircraft will continue descending to the lowest VNAV restriction altitude, most likely the Initial Fix of the programmed approach. To stop descent earlier when in VNAV descent, use the altitude preselector to capture an altitude.
@@ -130,7 +143,7 @@ The VNAV Direct To function lets you program a Direct To on the vertical flight 
 
 1. Press the `D→` (Direct To) key. A Direct To page appears with the cursor over the current TO waypoint.
 2. Press the line select key to position the cursor over the desired waypoint.
-3. Press the `VNAV` key. The VNAV waypoint page appears. If an altitude constraint is already programmed, the cursor appears over the `FPA` value field — skip to step 6. Otherwise, cursor select the `ALT` field.
+3. Press the `VNAV` key. The VNAV waypoint page appears with the cursor over the `ALT` field.
 4. Insert or verify the altitude constraint, then press the `ENTER` key. The cursor moves to the `OFFSET` field.
 5. Enter an offset if applicable (see [VNAV waypoint offset](#vnav-waypoint-offset)), then press the `ENTER` key. The cursor moves to the `FPA` field.
 6. Verify or insert the flight path angle (valid range 0.1° to 6.0°). The direct flight path angle prefills if it is within the valid range and an altitude is programmed.

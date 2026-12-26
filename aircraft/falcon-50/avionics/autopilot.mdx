@@ -1,6 +1,6 @@
 ---
 title: "Autopilot Modes"
-description: "Reference for the Falcon 50 autopilot and flight director modes — basic, lateral, and vertical."
+description: "Reference for the Falcon 50 autopilot, flight director and autothrottle modes."
 ---
 
 The Falcon 50 autopilot and flight director (FD) work together to provide guidance in both the lateral and vertical axes. The flight director computes the commands and displays them on the command bars; the autopilot can then fly those commands automatically, or the pilot can hand-fly them by following the bars.
@@ -47,6 +47,8 @@ GA commands the flight director in two axes: a **vertical** command to pitch up 
 
 Limits the commanded bank angle to a maximum of **12.5°**.
 
+½ BANK also applies while tracking a VOR or localizer. It switches off automatically when the approach is captured.
+
 ### HDG — Heading Select Mode
 
 The flight director generates commands to fly and maintain the heading selected on the EHSI with the heading bug. Commanded bank angle will not exceed **27°**.
@@ -58,17 +60,21 @@ The flight director generates commands to fly and maintain the heading selected 
 - If the nav data source on the EHSI is changed after capture, the flight director automatically clears NAV mode, synchronizes the heading bug, and reverts to **HDG** mode.
 
 <Note>
-GPS approaches should be flown in **NAV** mode.
+Use **NAV** mode for GPS approaches without vertical guidance. For approaches with a GPS glidepath, use **APPR** mode (see [RNAV Approach](/aircraft/falcon-50/avionics/gnsxls/rnav-approach)).
 </Note>
 
 ### APPR — Approach Mode
 
 As with NAV mode, APPR arms when selected and the flight director operates in **HDG** mode until capture. On capture, it generates commands to intercept and maintain the selected course of the displayed nav system. If the nav data source on the EHSI is changed after capture, the flight director clears APPR, synchronizes the heading bug, and reverts to **HDG** mode.
 
-When ILS data is in use, the flight director arms for **glideslope (GS)** capture after **localizer (LOC)** capture. At GS capture, the currently active vertical mode is cleared automatically and the flight director generates commands to intercept and maintain the glideslope.
+If HDG is already active when you press APPR, the heading bug keeps its position, so the aircraft continues on the selected intercept heading.
+
+When ILS data is in use, the flight director arms for **glideslope (GS)** capture after **localizer (LOC)** capture. At GS capture, the currently active vertical mode is cleared automatically and the flight director generates commands to intercept and maintain the glideslope. The glideslope can be captured from below or from slightly above.
+
+With **FMS** as the course source, APPR flies approaches with a GPS glidepath. The modes are then shown as **FLOC** and **FGS** on the EADI.
 
 <Note>
-VOR, LOC, and ILS approaches should be flown in **APPR** mode.
+VOR, LOC, ILS, and GPS approaches with a glidepath should be flown in **APPR** mode.
 </Note>
 
 ## Vertical Modes
@@ -121,14 +127,68 @@ Large changes in commanded IAS or Mach can reverse a climb or descent as the sys
 - Generates commands to maintain the vertical speed existing at the time of selection.
 - The commanded vertical speed, with an up or down direction arrow, is displayed on the EADI.
 - The commanded VS can be changed with the pitch wheel.
-- Maximum vertical speed in this mode is **6,000 fpm**.
+- Maximum vertical speed in this mode is **6,000 fpm**. This limit does not apply to CLIMB and SPEED, which hold the speed with pitch.
 
 Overspeed protection is available: when the overspeed warning horn sounds, **SPEED** mode is selected automatically and the flight director commands V<sub>MO</sub>/M<sub>MO</sub> − 2 kts.
 
 ### VNAV — Vertical Nav Mode
 
-Arms the system to capture the vertical navigation signal while the current vertical mode remains active until capture. On capture, the flight director flies and maintains the VNAV signal from the system selected for display on the EFIS. If **LOC** is selected on the EFIS after VNAV capture, the system automatically reverts to basic **PITCH** mode.
+Arms the system to capture the vertical navigation signal while the current vertical mode remains active until capture. On capture, the flight director flies and maintains the VNAV signal from the GNS-XLS.
 
-VNAV vertical deviation is displayed on the right side of both the EADI and the EHSI.
+- VNAV captures a descent path only. It does not capture while the aircraft is climbing.
+- If a preselected altitude is reached during the VNAV descent, **PSA** captures it and levels the aircraft.
+- When the glideslope is captured, it takes over from VNAV. An armed VNAV is cleared, so it cannot engage during a go-around.
+- If VNAV guidance is lost during the descent, the autopilot reverts to **VS** mode.
+
+VNAV vertical deviation is displayed on the right side of both the EADI and the EHSI while the GNS-XLS shows **PATH DESCENT**. In cruise and on level segments the pointer is hidden.
+
+See [VNAV](/aircraft/falcon-50/avionics/gnsxls/vnav) for setting up and flying a VNAV descent.
 
 Overspeed protection is available: when the overspeed warning horn sounds, **SPEED** mode is selected automatically and the flight director commands V<sub>MO</sub>/M<sub>MO</sub> − 2 kts.
+
+## Autothrottle
+
+The real aircraft rarely had an autothrottle. We simulate one as a quality-of-life feature. Toggle it with the top left screw of the throttle assembly (see [Clickspots](/aircraft/falcon-50/aircraft/clickspots#autothrottle)) or with the **ARM AUTO THROTTLE** key binding.
+
+The autothrottle follows the active autopilot mode:
+
+| Phase or mode | Thrust |
+|---------------|--------|
+| **Takeoff** (engaged on the ground) | Advances to 60%, waits for the engines to stabilize, then sets takeoff thrust |
+| **CLIMB** | Max Climb Thrust |
+| **SPEED** with the preselected altitude above the aircraft | Max Climb Thrust |
+| **SPEED** or **DESCEND** (above 5,000 ft) with the preselected altitude below the aircraft | Idle |
+| **ALT**, **PSA**, **VS**, **VNAV**, and **DESCEND** below 5,000 ft | Holds the selected speed |
+| **PITCH** or hand-flown | Max Climb Thrust in a sustained climb, otherwise holds the selected speed |
+
+<Note>
+Set the preselected altitude before starting a **SPEED** or **DESCEND** descent. If it is not at least 250 ft below the aircraft, the autothrottle sets climb thrust instead of idle.
+</Note>
+
+### Speed hold
+
+When the autothrottle changes to speed hold, it holds the current speed and moves the airspeed bug to it. Move the bug to select a different speed. If the bug is set to Mach, the autothrottle holds Mach.
+
+Thrust stays between idle and Max Climb Thrust. In a steep VS climb the speed can therefore decrease, and in a steep descent it can increase. Use the airbrakes if the speed increases with the throttles at idle.
+
+### Takeoff
+
+1. Line up and engage the autothrottle. The throttles advance to takeoff thrust.
+2. Above 60 kt ground speed, the autothrottle stops moving the throttles until 400 ft above ground.
+3. Above 400 ft, it continues according to the active autopilot mode.
+
+If you use **GA** for takeoff guidance, select another vertical mode before 400 ft. Otherwise the autothrottle disconnects.
+
+On a rejected takeoff, the reverser, firm braking, the airbrakes or a throttle movement set the throttles to idle and disconnect the autothrottle.
+
+### Disconnecting
+
+Click the screw again, use the key binding or turn off the autopilot. The autothrottle also disconnects when:
+
+- You move a throttle by about 4% or more. Smaller movements, for example from hardware jitter, are ignored.
+- The landing gear or the flaps are extended. Slats alone do not disconnect it.
+- The glideslope or GPS glidepath is captured.
+- Go-around mode is active.
+- The aircraft touches down.
+
+If the autothrottle disconnects for one of these reasons, a message shows the cause. The message requires the **Show user hints** option in the EFB.
