@@ -167,7 +167,27 @@ Set the preselected altitude before starting a **SPEED** or **DESCEND** descent.
 
 ### Speed hold
 
-When the autothrottle changes to speed hold, it holds the current speed and moves the airspeed bug to it. Move the bug to select a different speed. If the bug is set to Mach, the autothrottle holds Mach.
+When the autothrottle changes to speed hold, it holds the current speed and moves the airspeed bug to it. To select a different speed between 120 and 330 kt, move the bug:
+
+- **Airspeed knob** on the airspeed indicator: changes the speed in IAS. If the bug is set to Mach, turning the knob switches it to IAS.
+- **INCREASE/DECREASE AUTOPILOT REFERENCE AIRSPEED** key binding: changes the speed in the unit that the bug is set to, IAS or Mach.
+
+If the bug is set to Mach, the autothrottle holds Mach.
+
+The pitch wheel and the VS/IAS clickspot next to the EADI do not change the speed that the autothrottle holds. What they do depends on the autopilot mode:
+
+| Mode | Airspeed knob | Pitch wheel or VS/IAS clickspot |
+|------|---------------|---------------------------------|
+| **VS** | Autothrottle speed | Vertical speed |
+| **ALT** | Autothrottle speed | Cancels ALT and returns to **PITCH** |
+| **VNAV** | Autothrottle speed | No effect |
+| **SPEED** | Autopilot speed, IAS only | Autopilot speed, IAS or Mach |
+| **CLIMB** | No effect, the profile sets the speed | Cancels CLIMB and returns to **PITCH** |
+| **DESCEND** (above 5,000 ft) | No effect, the profile sets the speed | No effect |
+
+<Warning>
+Do not use the pitch wheel or the VS/IAS clickspot to change the speed in **ALT**. The autopilot stops holding the altitude.
+</Warning>
 
 Thrust stays between idle and Max Climb Thrust. In a steep VS climb the speed can therefore decrease, and in a steep descent it can increase. Use the airbrakes if the speed increases with the throttles at idle.
 
